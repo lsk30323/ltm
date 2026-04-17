@@ -21,20 +21,36 @@
 
     <!-- Top App Bar -->
     <header class="flex justify-between items-center px-6 py-4 sticky top-0 bg-[#f9f5ff]/80 backdrop-blur-md z-50">
-        <button class="text-[#2b2a51]">
+        <button id="menu-btn" class="text-[#2b2a51] hover:opacity-70 transition-opacity">
             <span class="material-icons">menu</span>
         </button>
         <h1 class="text-xl font-black text-[#2b2a51] tracking-tight">Electric Softness</h1>
-        <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+        <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden cursor-pointer hover:ring-2 ring-[#0047FF] transition-all">
             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100" alt="Profile" class="w-full h-full object-cover">
         </div>
     </header>
+
+    <!-- Side Menu Overlay -->
+    <div id="side-menu" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[60] hidden transition-opacity opacity-0">
+        <div class="bg-white w-64 h-full p-6 shadow-2xl transform -translate-x-full transition-transform duration-300">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-xl font-black text-[#2b2a51]">Menu</span>
+                <button id="close-menu" class="text-[#595781]"><span class="material-icons">close</span></button>
+            </div>
+            <nav class="space-y-4">
+                <a href="#" class="block p-3 rounded-2xl bg-[#f2efff] text-[#0047FF] font-bold">Dashboard</a>
+                <a href="#" class="block p-3 rounded-2xl text-[#595781] hover:bg-slate-50 transition-colors">Settings</a>
+                <a href="#" class="block p-3 rounded-2xl text-[#595781] hover:bg-slate-50 transition-colors">Help Center</a>
+                <a href="#" class="block p-3 rounded-2xl text-[#ba1a1a] hover:bg-red-50 transition-colors">Logout</a>
+            </nav>
+        </div>
+    </div>
 
     <main class="px-6 space-y-8 mt-4">
         <!-- Section 1: Featured -->
         <section>
             <h2 class="text-xs font-bold uppercase tracking-widest text-[#595781] mb-4">Featured Energy</h2>
-            <div class="bg-[#0047FF] rounded-[3rem] p-10 text-white relative overflow-hidden shadow-xl shadow-blue-500/20">
+            <div class="bg-[#0047FF] rounded-[3rem] p-10 text-white relative overflow-hidden shadow-xl shadow-blue-500/20 active:scale-[0.98] transition-transform cursor-pointer">
                 <div class="relative z-10">
                     <h3 class="text-3xl font-black leading-tight mb-4">Powering New<br>Connections</h3>
                     <p class="text-blue-100 font-medium opacity-90 max-w-[200px]">Explore the high-voltage design system.</p>
@@ -46,7 +62,7 @@
         <!-- Section 2: Insight -->
         <section>
             <h2 class="text-xs font-bold uppercase tracking-widest text-[#595781] mb-4">Daily Insight</h2>
-            <div class="bg-white rounded-[3rem] p-8 flex items-center gap-6 shadow-sm border border-blue-50">
+            <div class="bg-white rounded-[3rem] p-8 flex items-center gap-6 shadow-sm border border-blue-50 active:bg-slate-50 transition-colors cursor-pointer">
                 <div class="w-16 h-16 rounded-full bg-[#f2efff] flex items-center justify-center shrink-0">
                     <span class="material-icons text-[#0047FF] text-3xl">auto_awesome</span>
                 </div>
@@ -60,7 +76,7 @@
         <!-- Section 3: Update -->
         <section>
             <h2 class="text-xs font-bold uppercase tracking-widest text-[#595781] mb-4">System Update</h2>
-            <div class="bg-[#f2efff] rounded-[3rem] p-8 flex items-center justify-between shadow-inner">
+            <div class="bg-[#f2efff] rounded-[3rem] p-8 flex items-center justify-between shadow-inner active:opacity-80 transition-opacity cursor-pointer">
                 <div>
                     <h3 class="text-lg font-bold text-[#2b2a51]">Tonal Layering</h3>
                     <p class="text-sm text-[#595781] mt-1">Depth without standard shadows.</p>
@@ -73,24 +89,70 @@
     </main>
 
     <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-slate-100 flex justify-around items-center px-4 pb-8 pt-3 z-50">
-        <button class="flex flex-col items-center justify-center bg-[#0047FF] text-white rounded-full w-14 h-14 shadow-lg shadow-blue-500/40">
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-slate-100 flex justify-around items-center px-4 pb-8 pt-3 z-50">
+        <button class="nav-item flex flex-col items-center justify-center bg-[#0047FF] text-white rounded-full w-14 h-14 shadow-lg shadow-blue-500/40 transition-all duration-300" data-page="home">
             <span class="material-icons">home</span>
             <span class="text-[8px] font-bold uppercase mt-0.5">Home</span>
         </button>
-        <button class="flex flex-col items-center justify-center text-[#595781] p-3">
+        <button class="nav-item flex flex-col items-center justify-center text-[#595781] p-3 rounded-full transition-all duration-300" data-page="explore">
             <span class="material-icons">search</span>
             <span class="text-[8px] font-bold uppercase mt-1">Explore</span>
         </button>
-        <button class="flex flex-col items-center justify-center text-[#595781] p-3">
+        <button class="nav-item flex flex-col items-center justify-center text-[#595781] p-3 rounded-full transition-all duration-300" data-page="activity">
             <span class="material-icons">bolt</span>
             <span class="text-[8px] font-bold uppercase mt-1">Activity</span>
         </button>
-        <button class="flex flex-col items-center justify-center text-[#595781] p-3">
+        <button class="nav-item flex flex-col items-center justify-center text-[#595781] p-3 rounded-full transition-all duration-300" data-page="profile">
             <span class="material-icons">person</span>
             <span class="text-[8px] font-bold uppercase mt-1">Profile</span>
         </button>
     </nav>
+
+    <script>
+        // Bottom Nav Interaction
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Reset all items
+                navItems.forEach(i => {
+                    i.classList.remove('bg-[#0047FF]', 'text-white', 'w-14', 'h-14', 'shadow-lg', 'shadow-blue-500/40');
+                    i.classList.add('text-[#595781]', 'p-3');
+                });
+                // Set active item
+                item.classList.add('bg-[#0047FF]', 'text-white', 'w-14', 'h-14', 'shadow-lg', 'shadow-blue-500/40');
+                item.classList.remove('text-[#595781]', 'p-3');
+            });
+        });
+
+        // Side Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const sideMenu = document.getElementById('side-menu');
+        const closeMenu = document.getElementById('close-menu');
+        const menuContent = sideMenu.querySelector('div');
+
+        function toggleMenu(show) {
+            if (show) {
+                sideMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    sideMenu.classList.replace('opacity-0', 'opacity-100');
+                    menuContent.classList.replace('-translate-x-full', 'translate-x-0');
+                }, 10);
+            } else {
+                sideMenu.classList.replace('opacity-100', 'opacity-0');
+                menuContent.classList.replace('translate-x-0', '-translate-x-full');
+                setTimeout(() => {
+                    sideMenu.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        closeMenu.addEventListener('click', () => toggleMenu(false));
+        sideMenu.addEventListener('click', (e) => {
+            if (e.target === sideMenu) toggleMenu(false);
+        });
+    </script>
+
 
 </body>
 </html>
